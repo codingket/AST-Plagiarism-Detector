@@ -1,0 +1,298 @@
+:root {
+    --paper: #eef1ef;
+    --surface: #ffffff;
+    --ink: #17302e;
+    --muted: #5b6f6c;
+    --line: #cbd5d2;
+    --accent: #0e5a57;
+    --accent-dark: #0a4240;
+    --danger: #b3261e;
+    --ok: #2e7d4f;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1, h2 { font-family: var(--display); margin: 0; }
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 24px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    align-items: start;
+}
+
+.container > h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -0.02em; }
+
+.subtitle {
+    grid-column: 1 / -1;
+    margin: 8px 0 32px;
+    max-width: 60ch;
+    color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+button {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+button:focus-visible,
+input[type="file"]:focus-visible {
+    outline: 3px solid #f2b705;
+    outline-offset: 2px;
+}
+
+.logout-button {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+}
+.logout-button:hover { background: var(--ink); color: #fff; }
+
+#analyzeButton {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 220px;
+    margin-top: 16px;
+    padding: 14px 24px;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    font-size: 1rem;
+}
+#analyzeButton:hover { background: var(--accent-dark); }
+#analyzeButton:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+
+/* ---------- Uploads: two panes, like a diff ---------- */
+.upload-section {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.upload-box { padding: 24px; }
+.upload-box + .upload-box { border-top: 1px solid var(--line); }
+.upload-box h2 { font-size: 1.15rem; }
+.upload-box p { margin: 4px 0 16px; color: var(--muted); font-size: 0.9rem; }
+
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    font-family: var(--body);
+    font-size: 0.9rem;
+    color: var(--muted);
+    border: 1px dashed var(--muted);
+    border-radius: 4px;
+    background: var(--paper);
+}
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 12px;
+    font: 600 0.85rem var(--body);
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { background: var(--accent); color: #fff; }
+
+.upload-status {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+    text-align: center;
+}
+.upload-status.error { border-left-color: var(--danger); color: var(--danger); }
+.upload-status.success, .upload-status.ready { border-left-color: var(--ok); color: var(--ok); }
+.upload-status.pending { border-left-color: #c77d00; color: #8a5600; }
+
+/* ---------- Results ---------- */
+.result {
+    grid-column: 1 / -1;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 32px;
+}
+
+.result > h2 { grid-column: 1 / -1; font-size: 1.3rem; margin-bottom: 16px; }
+
+.metric {
+    padding: 14px 0 18px;
+    border-top: 1px solid var(--line);
+}
+.metric .label { display: block; font-size: 0.85rem; color: var(--muted); }
+.metric .value { font-family: var(--display); font-size: 1.8rem; font-weight: 600; line-height: 1.2; }
+
+.metric-main { grid-column: span 2; border-top: 3px solid var(--accent); }
+.metric-main .value { font-size: 4.5rem; line-height: 1.05; letter-spacing: -0.03em; color: var(--accent); }
+
+.metric-verdict { border-top: 3px solid var(--ink); }
+.metric-verdict .value { font-size: 1.5rem; }
+
+/* ---------- History ---------- */
+.history-section {
+    max-width: 960px;
+    margin: 24px auto 64px;
+    padding: 24px 24px 0;
+    border-top: 1px solid var(--line);
+}
+.history-section h2 { font-size: 1.3rem; }
+
+#loadHistoryButton {
+    margin: 16px 0 8px;
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+#loadHistoryButton:hover { background: var(--accent); color: #fff; }
+
+#historyStatus { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+
+.history-table-container { overflow-x: auto; }
+
+#historyTable { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+#historyTable th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--ink);
+}
+#historyTable td { padding: 12px; border-bottom: 1px solid var(--line); }
+#historyTable tbody tr:hover { background: var(--surface); }
+#historyTable th:nth-child(3), #historyTable td:nth-child(3),
+#historyTable th:nth-child(4), #historyTable td:nth-child(4) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .container { padding-top: 32px; }
+    .container > h1 { font-size: 1.8rem; }
+    .result { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .metric-main, .metric-verdict { grid-column: 1 / -1; }
+    .metric-main .value { font-size: 3.5rem; }
+}
+
+/* ---------- Login & registration ---------- */
+.login-container,
+.register-container {
+    max-width: 400px;
+    margin: 10vh auto 48px;
+    padding: 36px 32px 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.login-container h1,
+.register-container h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 24px;
+}
+
+.login-container h2,
+.register-container h2 {
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+}
+
+.login-container p,
+.register-container p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.login-container form,
+.register-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0 8px;
+}
+
+.login-container input,
+.register-container input {
+    width: 100%;
+    padding: 12px 14px;
+    font: 400 1rem var(--body);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+.login-container input:focus,
+.register-container input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(14, 90, 87, 0.2);
+}
+
+.login-container button,
+.register-container button {
+    margin-top: 4px;
+    padding: 13px 24px;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    font-size: 1rem;
+}
+.login-container button:hover,
+.register-container button:hover { background: var(--accent-dark); }
+.login-container button:disabled,
+.register-container button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+#message { min-height: 1.4em; font-weight: 500; }
+#message.error { color: var(--danger); }
+#message.success { color: var(--ok); }
+
+.login-container a,
+.register-container a { color: var(--accent); font-weight: 600; }
+.login-container a:hover,
+.register-container a:hover { color: var(--accent-dark); }
+.login-container a:focus-visible,
+.register-container a:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+    .login-container, .register-container { margin: 6vh 16px 32px; padding: 28px 20px 24px; }
+}

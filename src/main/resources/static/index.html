@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AST Plagiarism Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AST Plagiarism Detector</h1>
+
+    <button id="logoutButton" class="logout-button">
+        LOGOUT
+    </button>
+
+    <p class="subtitle">
+        Detect logical similarity between a student submission and a reference solution
+    </p>
+
+    <div class="upload-section">
+
+        <div class="upload-box">
+            <h2>Student Submission</h2>
+
+            <p>Select the student's Java file</p>
+
+            <input type="file" id="studentFile" accept=".java">
+        </div>
+
+        <div class="upload-box">
+            <h2>Reference / AI Solution</h2>
+
+            <p>Select the reference Java file</p>
+
+            <input type="file" id="referenceFile" accept=".java">
+        </div>
+
+    </div>
+
+    <button id="analyzeButton">
+        ANALYZE
+    </button>
+
+    <div id="uploadStatus" class="upload-status" role="status">
+        Select both Java files to begin.
+    </div>
+
+    <div id="result" class="result">
+
+        <h2>Analysis Result</h2>
+
+        <p>
+            Structural Similarity:
+            <span id="structuralSimilarity">-</span>%
+        </p>
+
+        <p>
+            Logic Similarity:
+            <span id="logicSimilarity">-</span>%
+        </p>
+
+        <p>
+            Operation Similarity:
+            <span id="operationSimilarity">-</span>%
+        </p>
+
+        <p>
+            Overall Similarity:
+            <span id="overallSimilarity">-</span>%
+        </p>
+
+        <p>
+            Data Flow Similarity: <span id="dataFlowSimilarity">-</span>%
+        </p>
+
+        <p>
+            Control Flow Similarity: <span id="controlFlowSimilarity">-</span>%
+        </p>
+
+        <p>
+            AST Tree Similarity: <span id="astTreeSimilarity">-</span>%
+        </p>
+
+
+        <p>
+            Status:
+            <span id="status">-</span>
+        </p>
+
+    </div>
+
+</div>
+
+<section class="history-section">
+    <h2>Analysis History</h2>
+
+    <button type="button" id="loadHistoryButton">
+        Refresh History
+    </button>
+
+    <p id="historyStatus">Click Refresh History to load previous analyses.</p>
+
+    <div class="history-table-container">
+        <table id="historyTable">
+            <thead>
+            <tr>
+                <th>Student File</th>
+                <th>Reference</th>
+                <th>Overall Similarity</th>
+                <th>AST Tree Similarity</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody id="historyTableBody">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

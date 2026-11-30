@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | AST Plagiarism Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+  <h1>AST Plagiarism Detector</h1>
+  <h2>Create Account</h2>
+  <p>Register as a student</p>
+
+  <form id="registerForm">
+    <input
+            type="text"
+            id="name"
+            placeholder="Full name"
+            required>
+
+    <input
+            type="text"
+            id="rollNo"
+            placeholder="Roll number"
+            required>
+
+    <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            required>
+
+    <input
+            type="password"
+            id="password"
+            placeholder="Password (minimum 8 characters)"
+            minlength="8"
+            required>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <p id="message"></p>
+
+  <p>
+    Already have an account?
+    <a href="login.html">Login here</a>
+  </p>
+</div>
+
+<script src="register.js"></script>
+</body>
+</html>
